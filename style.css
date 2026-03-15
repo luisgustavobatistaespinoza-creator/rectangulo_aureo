@@ -1,0 +1,533 @@
+/* ============================================================
+   RECTÁNGULO ÁUREO — style.css
+   Dual theme (dark / light), mobile-first, DM Sans + EB Garamond
+   ============================================================ */
+
+/* ------------ CSS Custom Properties (Tokens) ------------ */
+:root {
+  /* Dark theme defaults */
+  --bg:            #0D0D0D;
+  --surface:       #161616;
+  --surface-2:     #1E1E1E;
+  --border:        #2A2A2A;
+  --trace-gold:    #C9A84C;
+  --trace-bright:  #F0D080;
+  --accent:        #E8E8E8;
+  --accent-dim:    #9A9A9A;
+  --btn-bg:        #1E1E1E;
+  --btn-hover:     #2A2A2A;
+  --btn-primary:   #C9A84C;
+  --btn-primary-fg:#0D0D0D;
+  --shadow:        rgba(0,0,0,0.6);
+  --phi-bg:        #191400;
+  --phi-border:    #C9A84C44;
+  --phi-glow:      #C9A84C22;
+
+  /* Transitions */
+  --t-theme: 0.4s ease;
+}
+
+[data-theme="light"] {
+  --bg:            #FAFAF5;
+  --surface:       #FFFFFF;
+  --surface-2:     #F0EDE3;
+  --border:        #D8D3C4;
+  --trace-gold:    #8B6914;
+  --trace-bright:  #A07818;
+  --accent:        #1A1A1A;
+  --accent-dim:    #555550;
+  --btn-bg:        #EDEAD8;
+  --btn-hover:     #DDD9C5;
+  --btn-primary:   #8B6914;
+  --btn-primary-fg:#FAFAF5;
+  --shadow:        rgba(0,0,0,0.12);
+  --phi-bg:        #FEFBEC;
+  --phi-border:    #C9A84C88;
+  --phi-glow:      #C9A84C18;
+}
+
+/* ------------ Base Reset ------------ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--accent);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 env(safe-area-inset-bottom) 0;
+  transition: background-color var(--t-theme), color var(--t-theme);
+  overscroll-behavior: none;
+}
+
+/* ------------ App wrapper ------------ */
+.app-wrapper {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding-bottom: 2rem;
+}
+
+/* ------------ Header ------------ */
+.app-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.2rem 0.6rem;
+  transition: background-color var(--t-theme);
+}
+
+.header-greek {
+  font-family: 'EB Garamond', serif;
+  font-size: 2rem;
+  color: var(--trace-gold);
+  line-height: 1;
+  display: block;
+  transition: color var(--t-theme);
+  user-select: none;
+}
+
+.header-center {
+  text-align: center;
+  flex: 1;
+}
+
+.app-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  transition: color var(--t-theme);
+}
+
+.app-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--accent-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.1rem;
+  transition: color var(--t-theme);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+  transition: transform 0.2s ease, background var(--t-theme);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.btn-icon:hover { background: var(--btn-hover); transform: scale(1.15); }
+.btn-icon:active { transform: scale(0.92); }
+
+/* Theme toggle — show the right icon */
+[data-theme="dark"]  .icon-sun  { display: block; }
+[data-theme="dark"]  .icon-moon { display: none;  }
+[data-theme="light"] .icon-sun  { display: none;  }
+[data-theme="light"] .icon-moon { display: block; }
+
+/* ------------ Step indicator ------------ */
+.step-indicator {
+  width: 100%;
+  padding: 0.5rem 1.2rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+#stepLabel {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent-dim);
+  letter-spacing: 0.04em;
+  text-align: center;
+  min-height: 1.1em;
+  transition: color var(--t-theme);
+}
+
+.step-dots {
+  display: flex;
+  gap: 0.38rem;
+  align-items: center;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 0.35s ease, transform 0.25s ease;
+}
+
+.dot.active {
+  background: var(--trace-gold);
+  transform: scale(1.45);
+}
+
+.dot.done {
+  background: var(--trace-gold);
+  opacity: 0.45;
+}
+
+/* ------------ Canvas Card ------------ */
+.canvas-card {
+  width: calc(100% - 2rem);
+  margin: 0 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 8px 32px var(--shadow);
+  padding: 1rem;
+  transition: background var(--t-theme), border-color var(--t-theme), box-shadow var(--t-theme);
+  position: relative;
+}
+
+#goldenCanvas {
+  display: block;
+  border-radius: 8px;
+  transition: opacity 0.4s ease;
+  max-width: 100%;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+#goldenCanvas.hidden-construction {
+  opacity: 0.08;
+}
+
+/* ------------ Visibility toggle ------------ */
+.visibility-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0.6rem 1rem 0.2rem;
+}
+
+.toggle-label { display: block; cursor: pointer; }
+
+.btn-visibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent-dim);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.35rem 1rem;
+  cursor: pointer;
+  transition: background var(--t-theme), color 0.2s, border-color var(--t-theme), transform 0.15s;
+}
+
+.btn-visibility:hover { background: var(--btn-hover); color: var(--accent); transform: scale(1.02); }
+.btn-visibility:active { transform: scale(0.97); }
+.btn-visibility.active { color: var(--trace-gold); border-color: var(--trace-gold); }
+
+.vis-icon { font-size: 0.95rem; }
+
+/* ------------ Controls Panel ------------ */
+.controls-panel {
+  width: calc(100% - 2rem);
+  margin: 0.65rem 1rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 4px 16px var(--shadow);
+  transition: background var(--t-theme), border-color var(--t-theme);
+}
+
+.control-group {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+/* Playback group */
+.playback-group {
+  justify-content: center;
+}
+
+.btn-control {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.62rem 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color var(--t-theme), transform 0.15s, box-shadow 0.2s;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-control:hover:not(:disabled) {
+  background: var(--btn-hover);
+  box-shadow: 0 2px 8px var(--shadow);
+  transform: translateY(-1px);
+}
+
+.btn-control:active:not(:disabled) { transform: scale(0.95); }
+
+.btn-control:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--btn-primary);
+  color: var(--btn-primary-fg);
+  border-color: var(--btn-primary);
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+/* Options group */
+.options-group {
+  justify-content: space-between;
+}
+
+.option-control {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.option-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--accent-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color var(--t-theme);
+}
+
+/* Cycle buttons */
+.btn-cycle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.55rem 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color var(--t-theme), transform 0.15s;
+  min-width: 7.5rem;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-cycle:hover { background: var(--btn-hover); transform: scale(1.03); }
+.btn-cycle:active { transform: scale(0.96); }
+
+.btn-cycle span {
+  display: none;
+  position: relative;
+  white-space: nowrap;
+}
+
+.btn-cycle span.active {
+  display: inline;
+}
+
+/* ------------ φ card ------------ */
+.phi-card {
+  width: calc(100% - 2rem);
+  margin: 0.8rem 1rem 0;
+  background: var(--phi-bg);
+  border: 1px solid var(--phi-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 28px var(--phi-glow), 0 4px 16px var(--shadow);
+  animation: slideInUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transition: background var(--t-theme), border-color var(--t-theme);
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.phi-card-inner {
+  padding: 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.phi-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--trace-gold);
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  transition: color var(--t-theme);
+}
+
+.phi-formula {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.25rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  transition: color var(--t-theme);
+}
+
+.phi-sym {
+  font-size: 1.65rem;
+  font-style: italic;
+  color: var(--trace-bright);
+  transition: color var(--t-theme);
+}
+
+.phi-eq { color: var(--accent-dim); font-size: 1.1rem; }
+
+.phi-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  vertical-align: middle;
+}
+
+.phi-num, .phi-den {
+  font-size: 1rem;
+  line-height: 1.25;
+  padding: 0 0.3rem;
+}
+
+.phi-bar {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent-dim);
+  transition: background var(--t-theme);
+}
+
+.phi-value {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--trace-bright);
+  letter-spacing: 0.02em;
+  transition: color var(--t-theme);
+}
+
+.phi-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  color: var(--accent-dim);
+  text-align: center;
+  line-height: 1.55;
+  transition: color var(--t-theme);
+}
+
+.phi-desc em {
+  font-style: italic;
+  color: var(--trace-gold);
+  transition: color var(--t-theme);
+}
+
+/* ------------ Footer ------------ */
+.app-footer {
+  margin-top: 1.4rem;
+  font-size: 0.68rem;
+  color: var(--accent-dim);
+  letter-spacing: 0.06em;
+  text-align: center;
+  opacity: 0.6;
+  transition: color var(--t-theme);
+}
+
+/* ------------ Pulse animation (step 9) ------------ */
+@keyframes rectPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+.canvas-pulse {
+  animation: rectPulse 0.5s ease-in-out;
+}
+
+/* ------------ Scrollbar styling ------------ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ------------ Responsive safety ------------ */
+@media (max-width: 380px) {
+  .app-title { font-size: 1.1rem; }
+  .btn-control { font-size: 0.72rem; padding: 0.5rem 0.35rem; }
+  .btn-cycle { min-width: 6.2rem; font-size: 0.74rem; }
+  .phi-formula { font-size: 1.05rem; }
+}
+
+@media (max-width: 320px) {
+  .phi-formula { font-size: 0.9rem; }
+  .phi-sym { font-size: 1.3rem; }
+}
